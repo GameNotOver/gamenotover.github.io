@@ -153,7 +153,7 @@ async function monitorMenu() {
   while (true) {
     const ready = G.watched.has(1) && G.watched.has(6);
     const opts = TAPES.map(t => (G.watched.has(t.id) ? '✓ ' : '　') + t.label);
-    opts.push(ready ? '▶ 整理结论' : '离开');
+    opts.push(ready ? '▶\uFE0E 整理结论' : '离开');
     const i = await choose(opts, { title: `二教二楼 · 昨晚的监控录像（已看 ${G.watched.size}/6）` });
     if (i === TAPES.length) {
       if (ready) { G.endPhase(); return; }

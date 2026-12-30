@@ -114,7 +114,7 @@ button { font-family: inherit; }
   font-size: calc(var(--u) * 2); letter-spacing: .15em; transition: all .12s;
 }
 .choice.sel { border-color: #b52b2b; color: #fff; background: rgba(70,10,10,.88); }
-.choice.sel::before { content: "▶ "; color: #e44; }
+.choice.sel::before { content: "\25B6\FE0E  "; color: #e44; }
 
 /* Caption */
 #caption {

@@ -169,26 +169,29 @@ function choose(options, o = {}) {
   return new Promise(res => {
     const box = $('#choices'); box.innerHTML = ''; box.classList.remove('hidden'); box.scrollTop = 0;
     if (o.title) { const t = document.createElement('div'); t.className = 'choice-title'; t.textContent = o.title; box.appendChild(t); }
-    let cur = 0;
+    let cur = -1, lastType = 'mouse';
     const shownAt = performance.now();
-    // 用 click 而不是 pointerdown：手指滑动列表时浏览器不会触发 click，只有真正的点按才会选中
+    // 用 click 而不是 pointerdown：手指滑动列表时浏览器不会触发 click，只有真正的点按才算数。
+    // 触屏：第一次点按只是选中，再点同一项才确认；鼠标：悬停即选中，点击直接确认。
     const items = options.map((op, i) => {
       const el = document.createElement('div'); el.className = 'choice'; el.textContent = op;
-      el.addEventListener('pointerdown', e => e.stopPropagation());
+      el.addEventListener('pointerdown', e => { e.stopPropagation(); lastType = e.pointerType || 'mouse'; });
       el.addEventListener('click', e => {
         e.stopPropagation();
         if (performance.now() - shownAt < 350) return;
-        pick(i);
+        if (lastType === 'mouse' || cur === i) pick(i);
+        else { sel(i); Sound.click(); }
       });
-      el.addEventListener('mouseenter', () => sel(i));
+      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sel(i); });
       box.appendChild(el); return el;
     });
     function sel(i) { cur = i; items.forEach((e, j) => e.classList.toggle('sel', j === i)); }
-    sel(0);
+    if (!IS_MOBILE) sel(0);
+    const n = items.length;
     const off = Input.on(k => {
-      if (k === 'up' || k === 'left') { sel((cur + items.length - 1) % items.length); Sound.click(); }
-      else if (k === 'down' || k === 'right') { sel((cur + 1) % items.length); Sound.click(); }
-      else if (k === 'act') pick(cur);
+      if (k === 'up' || k === 'left') { sel(cur < 0 ? n - 1 : (cur + n - 1) % n); Sound.click(); }
+      else if (k === 'down' || k === 'right') { sel(cur < 0 ? 0 : (cur + 1) % n); Sound.click(); }
+      else if (k === 'act' && cur >= 0) pick(cur);
     });
     let picked = false;
     function pick(i) { if (picked) return; picked = true; off(); box.classList.add('hidden'); Sound.click(); res(i); }

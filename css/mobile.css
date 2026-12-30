@@ -56,6 +56,10 @@ body.mobile #btn-act { width: clamp(72px, 23vw, 90px); height: clamp(72px, 23vw,
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 #btn-act small:empty { display: none; }
+body.mobile .choice.sel::after {
+  content: "再点一次确认"; display: block; margin-top: .25em;
+  font-size: .68em; letter-spacing: .25em; color: #f2a4a4; animation: blink 1.2s infinite;
+}
 body.mobile #btn-act.ready { border-color: #e44; background: rgba(110,15,15,.55); animation: actPulse 1.2s infinite; }
 @keyframes actPulse { 50% { box-shadow: 0 0 18px rgba(230,50,50,.7); } }
 body.mobile #touch.dim #pad, body.mobile #touch #btn-book.off { opacity: .22; }
