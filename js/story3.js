@@ -243,7 +243,7 @@ async function ending() {
   const total = Object.keys(CLUES).length;
   const acc = G.flags.accuse || '—';
   let h = `<p>你在晚会上指认的凶手：<b>${acc}</b></p>`;
-  h += `<p>真正的凶手：<span class="red">小红</span>　　凶器：<span class="red">门把手</span></p>`;
+  h += `<p>真正的凶手：<span class="red">妮妮</span>　　凶器：<span class="red">门把手</span></p>`;
   h += G.flags.sawThrough ? '<p><b>你看穿了“尸体”的伪装。</b>……可惜，已经太晚了。</p>' : '<p>你没能看穿“尸体”的伪装。</p>';
   h += `<p>收集线索：<b>${G.clues.length} / ${total}</b>　　查看录像：<b>${G.watched ? G.watched.size : 0} / 6</b></p>`;
   h += '<p style="margin-top:1em;color:#777">抽烟、咬手指、吃东西、吃别人吃过的东西、啃指甲——<br>每个人都只是做了自己最习惯的事。</p>';

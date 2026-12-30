@@ -61,7 +61,7 @@ async function partyOpening() {
   face('pres', 1); await wait(500); emote('pres', '!');
   Sound.sting(); G.camFocus = 'red';
   await wait(1200);
-  await say('pres', '啊！这不是我们社团的小红吗！', { dir: '转身，看到身上插着刀、倒在血泊中的女生', shake: 4 });
+  await say('pres', '啊！这不是我们社团的妮妮吗！', { dir: '转身，看到身上插着刀、倒在血泊中的女生', shake: 4 });
   G.camFocus = null;
   await say('di', '怎么回事？快报警啊！');
   G.actors.mei.phone = true;
@@ -78,7 +78,7 @@ async function partyOpening() {
   face('pres', -1); face('di', 1); face('mei', 1);
   await moveTo('vp', 60, 40); face('vp', 1);
   await narr('（副社长低着头，望着尸体，没有吭声。）');
-  await think('……小红。');
+  await think('……妮妮。');
   await think('先冷静下来。看看这间教室里，到底发生了什么。');
   setClock('23:06');
   await sysHint('调查现场，收集线索。调查结束后，与【学弟】交谈以继续。');
@@ -122,7 +122,7 @@ async function partyInvestigate() {
       { id: 'easel', x: 178, label: '画架', run: async () => {
         await narr('（画架上是一幅还没干透的油画。）');
         await think('一栋着火的教学楼……窗户里站着六个小小的人影。');
-        await think('右下角的署名是——小红。');
+        await think('右下角的署名是——妮妮。');
         addClue('painting');
       } },
       { id: 'table', x: 210, label: '桌上的酒瓶', run: async () => {
@@ -135,7 +135,7 @@ async function partyInvestigate() {
         await think('……颜色红得有点假。而且，一点腥味都闻不到。');
         addClue('blood');
       } },
-      { id: 'body', x: 248, r: 6, label: '小红', run: async () => {
+      { id: 'body', x: 248, r: 6, label: '妮妮', run: async () => {
         face('pres', 'vp');
         await say('pres', '站住！说了不许靠近尸体！');
         await think('从这里，只能远远地看着她。');
@@ -150,7 +150,7 @@ async function partyAccuse() {
   const p = G.player;
   setClock('23:12');
   face('di', 'vp');
-  await say('di', '怎么可以这样！学长，你怎么不说话啊！小红学姐不是你的女朋友吗？');
+  await say('di', '怎么可以这样！学长，你怎么不说话啊！妮妮学姐不是你的女朋友吗？');
   await narr('（副社长皱了皱眉，走到一边的凳子上坐下，低着头。）');
   hideDialog();
   await moveTo('vp', 150, 40);
@@ -171,9 +171,9 @@ async function partyAccuse() {
   faceAll('di', ['vp', 'pres', 'mei']); emoteAll('!', ['vp', 'pres', 'mei']);
   await narr('（所有人看向学弟。）');
   await say('mei', '你……你说什么？！');
-  await say('di', '因为你，最有动机！小红学姐太优秀了，被你们共同竞争的招聘公司看中了，所以你认为她抢走了你的位置！');
+  await say('di', '因为你，最有动机！妮妮学姐太优秀了，被你们共同竞争的招聘公司看中了，所以你认为她抢走了你的位置！');
   G.actors.di.pointing = false;
-  await say('di', '上次在三教自习的时候，我很远就看到你趁小红学姐上厕所，把她的课本扔到地上用脚踩。');
+  await say('di', '上次在三教自习的时候，我很远就看到你趁妮妮学姐上厕所，把她的课本扔到地上用脚踩。');
   await say('di', '果然，表面越懦弱的人，就越容易走极端！');
   G.actors.pres.handMouth = true; face('pres', 'mei');
   await say('pres', '什么？我真没想到你是这种人！', { dir: '咬着右手拇指' });
@@ -188,13 +188,13 @@ async function partyAccuse() {
   await say('mei', '不是我，不是我……', { dir: '被逼到角落' });
   G.actors.mei.pointing = true;
   await say('mei', '应该是你！', { dir: '指着社长', shake: 4 });
-  await say('mei', '你以为我不知道吗？前几天小红学姐还在和我抱怨，她和学长之间有一个第三者——');
+  await say('mei', '你以为我不知道吗？前几天妮妮学姐还在和我抱怨，她和学长之间有一个第三者——');
   face('mei', 'vp'); await wait(400); face('mei', 'pres');
   await say('mei', '就是你！', { shake: 4 });
   G.actors.mei.pointing = false;
   await moveTo('pres', 78, 25, { keepDir: true });
   await say('pres', '不是我，不是我！', { dir: '往后退' });
-  await say('di', '天啊！我也听说过有个第三者。怪不得小红学姐最近不怎么和学长一起走动了。');
+  await say('di', '天啊！我也听说过有个第三者。怪不得妮妮学姐最近不怎么和学长一起走动了。');
   await say('di', '没想到，那个小三就是你啊！');
   await say('pres', '不，不是我……');
   await say('di', '有什么不敢承认的！', { shake: 2 });
@@ -228,7 +228,7 @@ async function partyTeacher() {
   await say('di', '你开什么玩笑？老师是国内著名的推理小说作家，怎么可能剽窃我们的创意？');
   await say('pres', '作家？对！就是作家！你们都不知道吧！她这个作家是怎么来的！');
   face('pres', 'red'); G.actors.pres.pointing = true;
-  await say('pres', '其实——那都是小红同学的东西！', { dir: '指着尸体', shake: 4 });
+  await say('pres', '其实——那都是妮妮同学的东西！', { dir: '指着尸体', shake: 4 });
   G.actors.pres.pointing = false; face('pres', 'teacher');
   emoteAll('!', ['di', 'mei']);
   G.actors.mei.eating = true;
@@ -248,7 +248,7 @@ async function partyTeacher() {
   face('teacher', 'vp');
   await say('teacher', '怎么，现在开始关心她了？别做出这种假惺惺的姿态！你忘了你是怎么说的了？');
   await say('vp', '你……');
-  await say('teacher', '作为你们的指导老师，我可是很了解你们的哦。我前段时间和家长沟通，才知道你和小红双方已经见了家长。');
+  await say('teacher', '作为你们的指导老师，我可是很了解你们的哦。我前段时间和家长沟通，才知道你和妮妮双方已经见了家长。');
   face('pres', 'vp'); emote('pres', '?');
   await say('pres', '什么？');
   hideDialog();
@@ -256,8 +256,8 @@ async function partyTeacher() {
   G.actors.mei.eating = false; G.actors.teacher.eating = true;
   await say('teacher', '一紧张就爱吃东西，你还是这毛病啊。', { dir: '拿过学妹的橘子，边吃边说' });
   face('teacher', 'vp');
-  await say('teacher', '没错，他们双方已经见过家长。但是小红的家长嫌弃你家境贫寒，让她和你断绝来往！');
-  await say('teacher', '我亲眼听到你诅咒小红，说她嫌贫爱富，玩弄你的感情。所以你为了赌气，才找了个女朋友！');
+  await say('teacher', '没错，他们双方已经见过家长。但是妮妮的家长嫌弃你家境贫寒，让她和你断绝来往！');
+  await say('teacher', '我亲眼听到你诅咒妮妮，说她嫌贫爱富，玩弄你的感情。所以你为了赌气，才找了个女朋友！');
   face('teacher', 'pres');
   await say('teacher', '你以为你是什么？一个替代品罢了！', { dir: '转向社长', shake: 3 });
   G.actors.pres.pose = 'sit'; G.actors.pres.cover = true; Sound.thud();
@@ -272,7 +272,7 @@ async function partyTeacher() {
   await say('vp', '你少装了！以为自己是什么干净的货色！', { shake: 3 });
   await say('di', '你说什么！');
   await say('vp', '你以为我不知道？你一天天装作正义感十足的样子，就是为了掩盖你那些小偷小摸的勾当！');
-  await say('vp', '你以为大家不会怀疑你偷了东西，但却被小红看到了。她早就告诉我了！');
+  await say('vp', '你以为大家不会怀疑你偷了东西，但却被妮妮看到了。她早就告诉我了！');
   G.actors.di.handMouth = true;
   await say('di', '你……你知道了……', { dir: '咬着指甲，皱眉' });
   await say('di', '不！人不是我杀的！', { shake: 4 });
@@ -289,8 +289,8 @@ async function partyDeduce() {
   await think('学妹、社长、老师、学弟……每个人都有杀她的理由。包括我。');
   const opts = ['学妹', '社长', '老师', '学弟', '我自己'];
   const hasDoubt = G.clues.includes('blood');
-  if (hasDoubt) opts.push('……小红，真的死了吗？');
-  const pick = await choose(opts, { title: '推理：杀死小红的凶手是——' });
+  if (hasDoubt) opts.push('……妮妮，真的死了吗？');
+  const pick = await choose(opts, { title: '推理：杀死妮妮的凶手是——' });
   G.flags.accuse = opts[pick];
   if (hasDoubt && pick === opts.length - 1) {
     G.flags.sawThrough = true;
@@ -309,7 +309,7 @@ async function partyTwist() {
   await wait(900);
   Sound.sting();
   red.pose = 'sit'; red.dir = -1; red.bowHead = true; red.knife = false;
-  await narr('（小红慢慢地坐了起来，低着头，不看任何人。）');
+  await narr('（妮妮慢慢地坐了起来，低着头，不看任何人。）');
   faceAll('red', ['vp', 'pres', 'mei', 'di', 'teacher']);
   emoteAll('!', ['vp', 'pres', 'mei', 'di', 'teacher']);
   G.actors.di.handMouth = false; G.actors.teacher.eating = false;
@@ -321,7 +321,7 @@ async function partyTwist() {
   await say('mei', '你……你还是去死吧！', { dir: '尖叫', shake: 5 });
   hideDialog();
   await all(moveTo('vp', 190, 22), moveTo('pres', 250, 26), moveTo('mei', 172, 30), moveTo('di', 220, 30), moveTo('teacher', 150, 28));
-  await narr('（大家逐渐向小红靠拢。）');
+  await narr('（大家逐渐向妮妮靠拢。）');
   Sound.drone('art');
   await say('red', '可怜。');
   await say('teacher', '你说什么？！');
@@ -359,7 +359,7 @@ async function partyFire() {
   const red = G.actors.red;
   G.camFocus = 'red';
   red.pose = 'stand'; red.bowHead = true;
-  await narr('（小红低下头，慢慢站起来，拿起一瓶酒，打开。）');
+  await narr('（妮妮低下头，慢慢站起来，拿起一瓶酒，打开。）');
   hideDialog();
   await moveTo('red', 214, 25);
   G.flags.bottleTaken = true; red.hold = 'bottle'; Sound.glass();
