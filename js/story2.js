@@ -54,7 +54,7 @@ async function partyOpening() {
   faceAll('red', ['vp', 'di', 'mei']);
   emoteAll('!', ['vp', 'di', 'mei']);
   Sound.scream(); G.fx.shake = 5;
-  await narr('（灯亮了。全体惊恐地叫了起来，看向真真身后。）');
+  await narr('（灯亮了。全体惊恐地叫了起来，看向遥遥身后。）');
   face('pres', -1);
   await say('pres', '你们不用这么夸张吧，我哪有那么吓人。', { dir: '叉着腰' });
   await say('mei', '学姐！你身后！看你身后！', { dir: '惊恐万分', shake: 3 });
@@ -65,11 +65,11 @@ async function partyOpening() {
   G.camFocus = null;
   await say('di', '怎么回事？快报警啊！');
   G.actors.mei.phone = true;
-  await narr('（遥遥掏出手机，准备报警。）');
+  await narr('（杭杭掏出手机，准备报警。）');
   hideDialog();
   await moveTo('pres', 86, 140);
   face('pres', 'mei'); G.actors.mei.phone = false; G.flags.phoneDropped = true; Sound.thud();
-  await say('pres', '不要报警！', { dir: '一把打掉遥遥的手机，尖叫', shake: 6 });
+  await say('pres', '不要报警！', { dir: '一把打掉杭杭的手机，尖叫', shake: 6 });
   await say('pres', '我们学校的侦探社成立这么久，天天纸上谈兵，终于遇上这么个案子，当然要靠我们破解了再报案！', { dir: '平复情绪' });
   await say('mei', '可是……', { dir: '小声' });
   await say('pres', '不要可是了！所有人不许靠近尸体！不要破坏现场！', { dir: '大声呵斥', shake: 3 });
@@ -77,11 +77,11 @@ async function partyOpening() {
   await all(moveTo('pres', 262, 70), moveTo('di', 58, 50), moveTo('mei', 82, 30));
   face('pres', -1); face('di', 1); face('mei', 1);
   await moveTo('vp', 60, 40); face('vp', 1);
-  await narr('（好好低着头，望着尸体，没有吭声。）');
+  await narr('（真真低着头，望着尸体，没有吭声。）');
   await think('……妮妮。');
   await think('先冷静下来。看看这间教室里，到底发生了什么。');
   setClock('23:06');
-  await sysHint('调查现场，收集线索。调查结束后，与【夯夯】交谈以继续。');
+  await sysHint('调查现场，收集线索。调查结束后，与【好好】交谈以继续。');
   hideDialog();
 }
 
@@ -96,12 +96,12 @@ async function partyInvestigate() {
         addClue('gloves');
       } },
       { id: 'door', x: 36, label: '门', run: async () => { await think('现在离开的话……我就成了最可疑的那个人。'); } },
-      { id: 'di', actor: 'di', r: 7, mark: false, label: '夯夯（结束调查）', run: async () => {
+      { id: 'di', actor: 'di', r: 7, mark: false, label: '好好（结束调查）', run: async () => {
         const n = G.clues.filter(c => ['gloves', 'window', 'painting', 'liquor', 'blood', 'knife'].includes(c)).length;
         const c = await choose(['结束调查', '再看看'], { title: `结束调查，继续剧情？（本房间线索 ${n}/6）` });
         if (c === 0) G.endPhase();
       } },
-      { id: 'mei', actor: 'mei', r: 7, label: '遥遥', run: async () => {
+      { id: 'mei', actor: 'mei', r: 7, label: '杭杭', run: async () => {
         face('mei', 'vp');
         await say('mei', '学、学长……我们真的不报警吗？', { dir: '捡起屏幕摔裂的手机' });
         await think('她的手一直在发抖。');
@@ -151,7 +151,7 @@ async function partyAccuse() {
   setClock('23:12');
   face('di', 'vp');
   await say('di', '怎么可以这样！学长，你怎么不说话啊！妮妮学姐不是你的女朋友吗？');
-  await narr('（好好皱了皱眉，走到一边的凳子上坐下，低着头。）');
+  await narr('（真真皱了皱眉，走到一边的凳子上坐下，低着头。）');
   hideDialog();
   await moveTo('vp', 150, 40);
   p.pose = 'sit'; p.dir = -1;
@@ -162,14 +162,14 @@ async function partyAccuse() {
   await narr('（他点上了一根烟。）');
 
   face('di', 'pres'); await wait(400); face('di', 'mei');
-  await say('di', '你怎么也不报警了？', { dir: '看了一眼真真，转向遥遥' });
+  await say('di', '你怎么也不报警了？', { dir: '看了一眼遥遥，转向杭杭' });
   await say('mei', '听，听学姐的吧……', { dir: '小声' });
   await moveTo('di', 100, 40); face('di', 'mei');
   await say('di', '哈，我早就看出你是这样一个人！不要装出一副人畜无害的样子！');
   G.actors.di.pointing = true;
   await say('di', '让我看，凶手就是你！', { shake: 4 });
   faceAll('di', ['vp', 'pres', 'mei']); emoteAll('!', ['vp', 'pres', 'mei']);
-  await narr('（所有人看向夯夯。）');
+  await narr('（所有人看向好好。）');
   await say('mei', '你……你说什么？！');
   await say('di', '因为你，最有动机！妮妮学姐太优秀了，被你们共同竞争的招聘公司看中了，所以你认为她抢走了你的位置！');
   G.actors.di.pointing = false;
@@ -179,15 +179,15 @@ async function partyAccuse() {
   await say('pres', '什么？我真没想到你是这种人！', { dir: '咬着右手拇指' });
   await say('mei', '对！她是抢走了我的工作！凭什么她毫不费力，就可以抢走我朝思暮想的工作！', { shake: 3 });
   await say('mei', '但我没有杀她！不是我做的！');
-  unlock('s_mei', '遥遥');
+  unlock('s_mei', '杭杭');
   G.actors.pres.handMouth = false;
   hideDialog();
   await all(moveTo('pres', 52, 60), moveTo('mei', 22, 30, { keepDir: true }));
   face('mei', 1); face('pres', -1);
-  await say('pres', '你不要狡辩！', { dir: '逼近遥遥' });
+  await say('pres', '你不要狡辩！', { dir: '逼近杭杭' });
   await say('mei', '不是我，不是我……', { dir: '被逼到角落' });
   G.actors.mei.pointing = true;
-  await say('mei', '应该是你！', { dir: '指着真真', shake: 4 });
+  await say('mei', '应该是你！', { dir: '指着遥遥', shake: 4 });
   await say('mei', '你以为我不知道吗？前几天妮妮学姐还在和我抱怨，她和学长之间有一个第三者——');
   face('mei', 'vp'); await wait(400); face('mei', 'pres');
   await say('mei', '就是你！', { shake: 4 });
@@ -200,10 +200,10 @@ async function partyAccuse() {
   await say('di', '有什么不敢承认的！', { shake: 2 });
   await say('pres', '不……不……');
   await say('pres', '对！没错！就是我！我爱他！我付出了那么多，那个贱人凭什么挡在前面！', { shake: 5 });
-  unlock('s_pres', '真真');
+  unlock('s_pres', '遥遥');
   hideDialog();
   await moveTo('pres', 126, 60); face('pres', 'vp'); face('vp', 'pres');
-  await say('pres', '为什么？她的家人都不承认你！你为什么还是对她念念不忘！', { dir: '转向好好' });
+  await say('pres', '为什么？她的家人都不承认你！你为什么还是对她念念不忘！', { dir: '转向真真' });
   await think('……');
   face('pres', 'mei');
   await say('mei', '这么说，凶手就是你了？');
@@ -232,7 +232,7 @@ async function partyTeacher() {
   G.actors.pres.pointing = false; face('pres', 'teacher');
   emoteAll('!', ['di', 'mei']);
   G.actors.mei.eating = true;
-  await narr('（所有人震惊。遥遥紧张地剥起了橘子，好好不可置信地看向蕊蕊老师。）');
+  await narr('（所有人震惊。杭杭紧张地剥起了橘子，真真不可置信地看向蕊蕊老师。）');
   await say('teacher', '你……你怎么知道？', { dir: '惊慌' });
   await say('pres', '呵呵，若要人不知，除非己莫为。我听说，老师又有一部作品完成了吧？');
   await say('pres', '你看这个枪手没有利用价值了，又怕她泄露秘密，让你身败名裂。所以，你就杀了她！');
@@ -254,18 +254,18 @@ async function partyTeacher() {
   hideDialog();
   await moveTo('teacher', 28, 25); face('teacher', 'mei');
   G.actors.mei.eating = false; G.actors.teacher.eating = true;
-  await say('teacher', '一紧张就爱吃东西，你还是这毛病啊。', { dir: '拿过遥遥的橘子，边吃边说' });
+  await say('teacher', '一紧张就爱吃东西，你还是这毛病啊。', { dir: '拿过杭杭的橘子，边吃边说' });
   face('teacher', 'vp');
   await say('teacher', '没错，他们双方已经见过家长。但是妮妮的家长嫌弃你家境贫寒，让她和你断绝来往！');
   await say('teacher', '我亲眼听到你诅咒妮妮，说她嫌贫爱富，玩弄你的感情。所以你为了赌气，才找了个女朋友！');
   face('teacher', 'pres');
-  await say('teacher', '你以为你是什么？一个替代品罢了！', { dir: '转向真真', shake: 3 });
+  await say('teacher', '你以为你是什么？一个替代品罢了！', { dir: '转向遥遥', shake: 3 });
   G.actors.pres.pose = 'sit'; G.actors.pres.cover = true; Sound.thud();
-  await narr('（真真瘫坐在地上，捂着脸。）');
+  await narr('（遥遥瘫坐在地上，捂着脸。）');
   face('teacher', 'vp'); G.actors.teacher.pointing = true;
-  await say('teacher', '论嫌疑，你也不是没有！男人这种动物，报复心可是很强的。', { dir: '指着好好' });
+  await say('teacher', '论嫌疑，你也不是没有！男人这种动物，报复心可是很强的。', { dir: '指着真真' });
   G.actors.teacher.pointing = false;
-  unlock('s_vp', '好好');
+  unlock('s_vp', '真真');
   face('di', 'vp');
   await say('di', '学长，想不到你竟然是这种人！玩弄两个学姐的感情！');
   face('vp', 'di');
@@ -276,7 +276,7 @@ async function partyTeacher() {
   G.actors.di.handMouth = true;
   await say('di', '你……你知道了……', { dir: '咬着指甲，皱眉' });
   await say('di', '不！人不是我杀的！', { shake: 4 });
-  unlock('s_di', '夯夯');
+  unlock('s_di', '好好');
 }
 
 async function partyDeduce() {
@@ -286,8 +286,8 @@ async function partyDeduce() {
   for (const [id, l] of lines) { emote(id, '!'); await say(id, l, { auto: 450, speed: 18, shake: 2 }); }
   await narr('（众人吵作一团。）');
   await think('吵闹声里，我的脑子一片混乱。');
-  await think('遥遥、真真、蕊蕊老师、夯夯……每个人都有杀她的理由。包括我。');
-  const opts = ['遥遥', '真真', '蕊蕊老师', '夯夯', '我自己'];
+  await think('杭杭、遥遥、蕊蕊老师、好好……每个人都有杀她的理由。包括我。');
+  const opts = ['杭杭', '遥遥', '蕊蕊老师', '好好', '我自己'];
   const hasDoubt = G.clues.includes('blood');
   if (hasDoubt) opts.push('……妮妮，真的死了吗？');
   const pick = await choose(opts, { title: '推理：杀死妮妮的凶手是——' });
@@ -370,7 +370,7 @@ async function partyFire() {
   hideDialog();
   await moveTo('red', 198, 20);
   red.pose = 'crouch'; face('red', 'vp');
-  await say('red', '就连你也是。', { dir: '蹲在好好身边，抚摸他的脸' });
+  await say('red', '就连你也是。', { dir: '蹲在真真身边，抚摸他的脸' });
   await say('red', '……我曾那么爱你。');
   hideDialog();
   red.pose = 'stand';
