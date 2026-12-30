@@ -64,7 +64,7 @@ function pressKey(k, repeat) {
   if (!repeat) {
     if (k === 'book' || k === 'esc') {
       if (G.bookOpen) { closeBook(); return; }
-      if (k === 'book' && G.mode === 'explore') { openBook(); return; }
+      if (k === 'book' && canOpenBook()) { openBook(); return; }
     }
     Input.hit[k] = true;
     Input.emit(k);
@@ -124,12 +124,24 @@ function addP(p) { G.particles.push(Object.assign({ vx: 0, vy: 0, g: 0, life: 1,
 // ============ 对话 ============
 const dlg = { box: $('#dialog'), name: $('#dlg-name'), text: $('#dlg-text'), dir: $('#dlg-dir'), next: $('#dlg-next') };
 
+// 和 wait 一样，但翻笔记期间不计时
+async function waitUnpaused(ms) {
+  let left = ms, last = performance.now();
+  while (left > 0) {
+    await wait(Math.min(50, left));
+    const now = performance.now();
+    if (!G.bookOpen) left -= now - last;
+    last = now;
+  }
+}
+
 function typeText(el, text, speed, voice) {
   return new Promise(res => {
     let i = 0, done = false; el.textContent = '';
     const finish = () => { if (done) return; done = true; clearInterval(iv); off(); el.textContent = text; res(); };
     const off = Input.on(k => { if (k === 'act') finish(); });
     const iv = setInterval(() => {
+      if (G.bookOpen) return;
       i++; el.textContent = text.slice(0, i);
       if (voice && i % 2 === 1 && !/[，。！？…、：—\s（）]/.test(text[i - 1] || '')) Sound.blip(voice);
       if (i >= text.length) finish();
@@ -154,7 +166,7 @@ async function say(who, text, o = {}) {
   dlg.next.style.visibility = 'hidden';
   await typeText(dlg.text, text, o.speed || 34, o.think ? 0 : (c ? c.voice : 0));
   dlg.next.style.visibility = 'visible';
-  if (o.auto) await wait(o.auto); else await waitAct();
+  if (o.auto) await waitUnpaused(o.auto); else await waitAct();
   Sound.click();
 }
 const think = (t, o = {}) => {
@@ -247,11 +259,9 @@ function explore(cfg) {
   G.hotspots = cfg.hotspots || []; G.bounds = cfg.bounds || [0, G.scene.width];
   G.tick = cfg.tick || null;
   G.mode = 'explore'; G.phaseEnded = false; G.actCool = 0.25; Input.hit = {};
-  $('#book-tip').classList.remove('hidden');
   return new Promise(res => {
     G.endPhase = v => {
       G.phaseEnded = true; G.hotspots = []; G.tick = null; G.mode = 'script';
-      $('#book-tip').classList.add('hidden');
       setTimeout(() => res(v), 40);
     };
   });
@@ -482,6 +492,11 @@ function drawLight(c, L, cam, base) {
 
 // ============ 笔记本 ============
 let bookTab = 'clues';
+// 游戏进行中随时可以翻笔记（对话、过场、选择时也可以），打开期间剧情暂停
+function canOpenBook() {
+  return G.started && !G.bookOpen && G.mode !== 'title'
+    && $('#notice').classList.contains('hidden') && $('#ending').classList.contains('hidden');
+}
 function openBook() { G.bookOpen = true; renderBook(); $('#notebook').classList.remove('hidden'); Sound.click(); setHint(''); }
 function closeBook() { G.bookOpen = false; $('#notebook').classList.add('hidden'); Input.hit = {}; Input.down = {}; Sound.click(); }
 function renderBook() {

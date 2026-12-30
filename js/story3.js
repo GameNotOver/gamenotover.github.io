@@ -269,13 +269,15 @@ async function ending() {
   h += '<p style="margin-top:1em;color:#777">抽烟、咬手指、吃东西、吃别人吃过的东西、啃指甲——<br>每个人都只是做了自己最习惯的事。</p>';
   $('#end-report').innerHTML = h;
   $('#ending').classList.remove('hidden');
-  G.mode = 'title';
+  G.mode = 'title'; G.started = false;
+  $('#book-tip').classList.add('hidden');
 }
 
 // ============ 标题 / 入口 ============
 async function main() {
   resetGame();
-  G.mode = 'script';
+  G.mode = 'script'; G.started = true;
+  $('#book-tip').classList.remove('hidden');
   await prologue();
   await corridorStage();
   await partyAct();

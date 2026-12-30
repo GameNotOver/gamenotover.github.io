@@ -31,9 +31,9 @@
   const release = e => { if (e.pointerId !== pid) return; pid = null; setPad(0); };
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => pad.addEventListener(ev, release));
 
-  // ---- 出现选项时，只有点中选项才算数，防止连点误选 ----
+  // ---- 出现选项时，只有点中选项（或笔记）才算数，防止连点误选 ----
   window.addEventListener('pointerdown', e => {
-    if (!choices.classList.contains('hidden') && !e.target.closest('#choices')) { e.stopPropagation(); e.preventDefault(); }
+    if (!choices.classList.contains('hidden') && !e.target.closest('#choices, #btn-book, #notebook')) { e.stopPropagation(); e.preventDefault(); }
   }, true);
 
   // ---- 竖屏空闲面板：地点 / 附近可调查的东西 / 提示 ----
@@ -59,7 +59,7 @@
     touch.classList.toggle('dim', !explore);
     act.classList.toggle('ready', ready);
     act.classList.toggle('off', choosing);
-    book.classList.toggle('off', !explore);
+    book.classList.toggle('off', !canOpenBook());
     actMain.textContent = explore ? '调查' : '继续';
     actSub.textContent = ready ? hint.textContent.replace(/^▸\s*/, '') : '';
     if (!explore && pid === null && (Input.down.left || Input.down.right)) setPad(0);
