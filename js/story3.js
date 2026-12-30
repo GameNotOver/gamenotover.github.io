@@ -181,8 +181,9 @@ async function epilogue() {
     hotspots: [
       { id: 'mon', x: 106, label: '监控台', my: 30, run: monitorMenu },
       { id: 'evi', x: 220, label: '物证', run: async () => {
-        await think('现场带回来的东西：一只烧变形的打火机，一个碎掉的酒瓶，还有一部屏幕摔裂的手机。');
-        await think('六个人，什么都没剩下。');
+        await think('现场带回来的东西：一只烧变形的打火机，一个碎掉的酒瓶，一部屏幕摔裂的手机。');
+        await think('还有一对烧黑的铜接头，是在美术教室画架后面的灰堆里找到的。');
+        await think('……看形状，不像是美术教室里该有的东西。');
       } },
       { id: 'cal', x: 175, label: '日历', my: 36, run: async () => { await think('12月30日。离放寒假还有两个星期。'); } },
       { id: 'win', x: 272, label: '窗外', my: 60, run: async () => {
@@ -198,8 +199,27 @@ async function epilogue() {
     ],
   });
 
-  // 结论
+  // 结论：消防水带
   hideDialog();
+  setClock('08:41');
+  face('guard', 'det');
+  await say('guard', '警官，消防队那边刚来了电话。');
+  await say('guard', '说二楼走廊的消防栓箱是空的，里面的水带不见了。');
+  await say('guard', '可我前天巡查的时候，水带明明还在箱子里啊……');
+  hideDialog();
+  await moveTo('det', 214, 30); face('det', 1);
+  await say('det', '……原来是这个。', { dir: '从物证袋里拿起那对烧黑的铜接头' });
+  await say('det', '这是消防水带两头的铜接头。在美术教室画架后面找到的，水带本身已经烧没了。');
+  await say('det', '箱门上的灰里有新鲜的指印。前天还在，昨晚就到了美术教室——是她拿走的。');
+  face('det', 'guard');
+  await say('det', '酒，是她提前放在桌上的；门把手上的毒，是她戴着手套亲手抹的；进门之前，她还特意对着镜头看了一眼。');
+  await say('det', '整栋楼锁着门，门卫在楼下听收音机，二楼唯一的一卷水带，又被她藏进了那间教室。');
+  await say('det', '她不只是想让那五个人中毒。');
+  await say('det', '她连灭火的可能，都提前断掉了。', { speed: 90 });
+  await narr('（没有人说话。窗外的黑烟还在往上飘。）');
+  hideDialog();
+
+  // 结论：公告
   await moveTo('det', 106, 30); face('det', -1);
   setClock('08:47');
   await say('det', '这些傻孩子，不知道学校覆盖着摄像头吗？', { dir: '一遍一遍地看录像' });
