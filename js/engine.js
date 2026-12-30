@@ -167,12 +167,19 @@ function hideDialog() { dlg.box.classList.add('hidden'); G.speaker = null; }
 
 function choose(options, o = {}) {
   return new Promise(res => {
-    const box = $('#choices'); box.innerHTML = ''; box.classList.remove('hidden');
+    const box = $('#choices'); box.innerHTML = ''; box.classList.remove('hidden'); box.scrollTop = 0;
     if (o.title) { const t = document.createElement('div'); t.className = 'choice-title'; t.textContent = o.title; box.appendChild(t); }
     let cur = 0;
+    const shownAt = performance.now();
+    // 用 click 而不是 pointerdown：手指滑动列表时浏览器不会触发 click，只有真正的点按才会选中
     const items = options.map((op, i) => {
       const el = document.createElement('div'); el.className = 'choice'; el.textContent = op;
-      el.addEventListener('pointerdown', e => { e.stopPropagation(); pick(i); });
+      el.addEventListener('pointerdown', e => e.stopPropagation());
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        if (performance.now() - shownAt < 350) return;
+        pick(i);
+      });
       el.addEventListener('mouseenter', () => sel(i));
       box.appendChild(el); return el;
     });
