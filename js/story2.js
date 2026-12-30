@@ -81,7 +81,7 @@ async function partyOpening() {
   await think('……妮妮。');
   await think('先冷静下来。看看这间教室里，到底发生了什么。');
   setClock('23:06');
-  await sysHint('调查现场，收集线索。调查结束后，与【学弟】交谈以继续。');
+  await sysHint('调查现场，收集线索。至少找到 3 条线索后，与【学弟】交谈以继续。');
   hideDialog();
 }
 
@@ -98,6 +98,11 @@ async function partyInvestigate() {
       { id: 'door', x: 36, label: '门', run: async () => { await think('现在离开的话……我就成了最可疑的那个人。'); } },
       { id: 'di', actor: 'di', r: 7, mark: false, label: '学弟（结束调查）', run: async () => {
         const n = G.clues.filter(c => ['gloves', 'window', 'painting', 'liquor', 'blood', 'knife'].includes(c)).length;
+        if (n < 3) {
+          await think('……不行，我连现场都还没看清楚。');
+          await sysHint(`再调查一下现场吧。（本房间线索 ${n}/6，至少需要 3 条）`);
+          return;
+        }
         const c = await choose(['结束调查', '再看看'], { title: `结束调查，继续剧情？（本房间线索 ${n}/6）` });
         if (c === 0) G.endPhase();
       } },
