@@ -1,12 +1,12 @@
 'use strict';
 // ============ 角色设定 ============
 const CAST = {
-  vp:      { name: '副社长', color: '#8fb4e8', voice: 170, look: { skin: '#e3bd98', hair: '#15151c', hairStyle: 'messy', top: '#2c3a55', bottom: '#1e2128', shoes: '#0e0e10', tall: 1 } },
-  pres:    { name: '社长',   color: '#e89aa8', voice: 430, look: { skin: '#f0cdb0', hair: '#5a2a1c', hairStyle: 'long', top: '#d9d3c6', bottom: '#3b2f4a', skirt: true, legs: '#1a1a22', shoes: '#2a1a1a' } },
-  mei:     { name: '学妹',   color: '#b8d89a', voice: 520, look: { skin: '#f2d2b6', hair: '#1c1814', hairStyle: 'bob', glasses: true, top: '#7d8c68', bottom: '#4a556a', skirt: true, legs: '#e0d8d0', shoes: '#3a2a1a' } },
-  di:      { name: '学弟',   color: '#e8c070', voice: 240, look: { skin: '#dcb08a', hair: '#201a16', hairStyle: 'short', top: '#c4942c', bottom: '#2a3550', shoes: '#ddd' } },
+  vp:      { name: '好好', color: '#8fb4e8', voice: 170, look: { skin: '#e3bd98', hair: '#15151c', hairStyle: 'messy', top: '#2c3a55', bottom: '#1e2128', shoes: '#0e0e10', tall: 1 } },
+  pres:    { name: '真真',   color: '#e89aa8', voice: 430, look: { skin: '#f0cdb0', hair: '#5a2a1c', hairStyle: 'long', top: '#d9d3c6', bottom: '#3b2f4a', skirt: true, legs: '#1a1a22', shoes: '#2a1a1a' } },
+  mei:     { name: '遥遥',   color: '#b8d89a', voice: 520, look: { skin: '#f2d2b6', hair: '#1c1814', hairStyle: 'bob', glasses: true, top: '#7d8c68', bottom: '#4a556a', skirt: true, legs: '#e0d8d0', shoes: '#3a2a1a' } },
+  di:      { name: '夯夯',   color: '#e8c070', voice: 240, look: { skin: '#dcb08a', hair: '#201a16', hairStyle: 'short', top: '#c4942c', bottom: '#2a3550', shoes: '#ddd' } },
   red:     { name: '妮妮',   color: '#e05050', voice: 360, look: { skin: '#eed8c8', hair: '#0a0a0e', hairStyle: 'long', top: '#9a1c1c', bottom: '#1a1a1a', skirt: true, legs: '#1a1a1a', shoes: '#111111' } },
-  teacher: { name: '老师',   color: '#c8a8e0', voice: 330, look: { skin: '#efd0b4', hair: '#2a1a14', hairStyle: 'bun', top: '#4b3a5c', bottom: '#3e3050', skirt: true, long: true, legs: '#2a2028', shoes: '#111111' } },
+  teacher: { name: '蕊蕊',   color: '#c8a8e0', voice: 330, look: { skin: '#efd0b4', hair: '#2a1a14', hairStyle: 'bun', top: '#4b3a5c', bottom: '#3e3050', skirt: true, long: true, legs: '#2a2028', shoes: '#111111' } },
   det:     { name: '警探',   color: '#c8b890', voice: 150, look: { skin: '#d8b08c', hair: '#2a2622', hairStyle: 'short', top: '#6b5a40', bottom: '#2a2a2a', coat: true, tall: 1, shoes: '#1a1a1a' } },
   guard:   { name: '门卫',   color: '#9ab89a', voice: 140, look: { skin: '#d0a682', hair: '#333333', hairStyle: 'cap', top: '#2f4a3a', bottom: '#26352c', shoes: '#111111' } },
 };

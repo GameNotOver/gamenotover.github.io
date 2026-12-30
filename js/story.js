@@ -15,12 +15,12 @@ const CLUES = {
 };
 
 const PROFILES = [
-  { name: '妮妮', base: '侦探社社员，副社长的女朋友。成绩优秀，沉默寡言。今晚，她倒在了美术教室的血泊里。', flag: 's_red', secret: '她没有死。召集所有人的是她，在门把手上涂毒的也是她。' },
-  { name: '社长', base: '侦探社社长。自信、美丽的学姐，今晚第一个到场。', flag: 's_pres', secret: '妮妮和副社长之间的“第三者”。', habit: '咬手指' },
-  { name: '副社长（我）', base: '侦探社副社长，帅气受欢迎的学长。妮妮的男朋友。', flag: 's_vp', secret: '和妮妮已经见过家长，却因家境贫寒被对方家长反对。为了赌气，和社长走到了一起。', habit: '抽烟' },
-  { name: '学妹', base: '懦弱、戴眼镜的学妹。说话总是很小声。', flag: 's_mei', secret: '和妮妮竞争同一家公司的职位，输给了她。曾趁妮妮不在，把她的课本扔在地上踩。', habit: '一紧张就吃东西' },
-  { name: '学弟', base: '看起来正义感十足的学弟，嗓门很大。', flag: 's_di', secret: '有小偷小摸的习惯，被妮妮撞见过。', habit: '啃指甲' },
-  { name: '老师', base: '侦探社的指导老师。优雅的女老师，国内著名的推理小说作家。', flag: 's_teacher', secret: '她的作品其实都出自妮妮之手——妮妮是她的枪手。', habit: '吃别人吃过的东西', cond: () => G.flags.teacherMet },
+  { name: '妮妮', base: '侦探社社员，好好的女朋友。成绩优秀，沉默寡言。今晚，她倒在了美术教室的血泊里。', flag: 's_red', secret: '她没有死。召集所有人的是她，在门把手上涂毒的也是她。' },
+  { name: '真真（社长）', base: '侦探社社长。自信、美丽的学姐，今晚第一个到场。', flag: 's_pres', secret: '妮妮和好好之间的“第三者”。', habit: '咬手指' },
+  { name: '好好（副社长 · 我）', base: '侦探社副社长，帅气受欢迎的学长。妮妮的男朋友。', flag: 's_vp', secret: '和妮妮已经见过家长，却因家境贫寒被对方家长反对。为了赌气，和真真走到了一起。', habit: '抽烟' },
+  { name: '遥遥（学妹）', base: '懦弱、戴眼镜的学妹。说话总是很小声。', flag: 's_mei', secret: '和妮妮竞争同一家公司的职位，输给了她。曾趁妮妮不在，把她的课本扔在地上踩。', habit: '一紧张就吃东西' },
+  { name: '夯夯（学弟）', base: '看起来正义感十足的学弟，嗓门很大。', flag: 's_di', secret: '有小偷小摸的习惯，被妮妮撞见过。', habit: '啃指甲' },
+  { name: '蕊蕊（指导老师）', base: '侦探社的指导老师。优雅的女老师，国内著名的推理小说作家。', flag: 's_teacher', secret: '她的作品其实都出自妮妮之手——妮妮是她的枪手。', habit: '吃别人吃过的东西', cond: () => G.flags.teacherMet },
 ];
 
 function resetGame() {
@@ -36,9 +36,9 @@ async function readPhone() {
   const g = { name: '侦探社（6）', color: '#6c9' };
   await say(null, '妮妮：今晚十一点，二教二楼美术教室。推理晚会，全员必须到场。', g);
   await say(null, '妮妮：我准备了一个大案子。保证你们终生难忘。', g);
-  await say(null, '社长：收到～我会早点到哦。', g);
-  await say(null, '学弟：收到！！！', g);
-  await say(null, '学妹：好、好的。', g);
+  await say(null, '真真：收到～我会早点到哦。', g);
+  await say(null, '夯夯：收到！！！', g);
+  await say(null, '遥遥：好、好的。', g);
   p.phone = false;
   await think('……妮妮已经很久没在群里说过话了。');
   await think('最近她也不怎么回我的消息。');
