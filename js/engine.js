@@ -377,8 +377,8 @@ function render() {
     for (const a of list) drawPerson(ctx, a, a.x - cam, a.y, G.t);
     if (sc.fg) sc.fg(ctx, cam, G.t);
     for (const pt of G.particles) if (!pt.glow) drawParticle(pt, cam);
-    drawMarkers(cam);
     renderLighting(sc, cam);
+    drawMarkers(cam);
     ctx.globalCompositeOperation = 'lighter';
     for (const pt of G.particles) if (pt.glow) drawParticle(pt, cam);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
@@ -419,7 +419,13 @@ function drawMarkers(cam) {
     const isNear = G.near === hs;
     if (G.seen[hs.id] && !isNear) continue;
     const y = Math.round((hs.my || 92) + Math.sin(G.t * 4) * 1.5);
-    ctx.fillStyle = isNear ? '#fff' : 'rgba(255,230,200,0.55)';
+    // 画在光照之后，不会被黑暗压暗：未调查 = 浅黄，靠近 = 亮黄 + 光晕
+    if (isNear) {
+      const gr = ctx.createRadialGradient(x + 0.5, y + 0.5, 0, x + 0.5, y + 0.5, 9);
+      gr.addColorStop(0, 'rgba(255,220,40,0.55)'); gr.addColorStop(1, 'rgba(255,220,40,0)');
+      ctx.fillStyle = gr; ctx.fillRect(x - 9, y - 9, 19, 19);
+    }
+    ctx.fillStyle = isNear ? '#ffe23a' : 'rgba(255,238,160,0.75)';
     ctx.fillRect(x, y - 2, 1, 1); ctx.fillRect(x - 1, y - 1, 3, 1); ctx.fillRect(x - 2, y, 5, 1); ctx.fillRect(x - 1, y + 1, 3, 1); ctx.fillRect(x, y + 2, 1, 1);
   }
 }

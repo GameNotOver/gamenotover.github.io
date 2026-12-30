@@ -107,7 +107,7 @@ body.mobile .t-foot { font-size: calc(var(--t) * .68); bottom: calc(env(safe-are
   body.mobile #panel-idle.hidden { display: none; }
   .pi-place { font-size: calc(var(--t) * .78); letter-spacing: .35em; color: #5e5862; }
   .pi-near { font-size: calc(var(--t) * 1.25); letter-spacing: .2em; color: #f0dccb; min-height: 1.4em; }
-  .pi-near:not(:empty)::before { content: "✦ "; color: #d44; }
+  .pi-near:not(:empty)::before { content: "✦ "; color: #ffe23a; }
   .pi-tip { font-size: calc(var(--t) * .78); letter-spacing: .15em; color: #6e6670; }
 
   body.mobile #panel {
