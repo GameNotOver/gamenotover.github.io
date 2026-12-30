@@ -209,12 +209,6 @@ async function epilogue() {
   hideDialog();
   await moveTo('det', 214, 30); face('det', 1);
   await say('det', '……原来是这个。', { dir: '从物证袋里拿起那对烧黑的铜接头' });
-  await say('det', '这是消防水带两头的铜接头。在美术教室画架后面找到的，水带本身已经烧没了。');
-  await say('det', '箱门上的灰里有新鲜的指印。前天还在，昨晚就到了美术教室——是她拿走的。');
-  face('det', 'guard');
-  await say('det', '酒，是她提前放在桌上的；门把手上的毒，是她戴着手套亲手抹的；进门之前，她还特意对着镜头看了一眼。');
-  await say('det', '整栋楼锁着门，门卫在楼下听收音机，二楼唯一的一卷水带，又被她藏进了那间教室。');
-  await say('det', '她不只是想让那五个人中毒。');
   await say('det', '她连灭火的可能，都提前断掉了。', { speed: 90 });
   await narr('（没有人说话。窗外的黑烟还在往上飘。）');
   hideDialog();
