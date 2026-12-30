@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="推理晚会">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="像素恐怖解谜 RPG。晚上十一点，第二教学楼美术教室，一场推理晚会。">
+<title>推理晚会 · 第二教学楼的最后一夜</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body class="mobile">
+<div id="game">
+  <div id="stage">
+    <canvas id="screen" width="320" height="180"></canvas>
+    <div id="scanlines" class="hidden"></div>
+    <div id="vignette"></div>
+    <div id="grain"></div>
+
+    <div id="cctv-ui" class="hidden">
+      <div class="rec">● REC</div>
+      <div class="cam">CAM-07　2F 东走廊</div>
+      <div class="time" id="cctv-time">2026/12/29 22:31:07</div>
+    </div>
+
+    <div id="hud">
+      <div id="chapter-label"></div>
+      <div id="clock"></div>
+      <div id="hint"></div>
+      <div id="book-tip" class="hidden"></div>
+    </div>
+
+    <div id="caption" class="hidden"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="panel">
+    <div id="panel-idle" class="hidden">
+      <div class="pi-place" id="pi-place"></div>
+      <div class="pi-near" id="pi-near"></div>
+      <div class="pi-tip" id="pi-tip"></div>
+    </div>
+    <div id="dialog" class="hidden">
+      <div id="dlg-name"></div>
+      <div id="dlg-body"><span id="dlg-dir"></span><span id="dlg-text"></span></div>
+      <div id="dlg-next">▼</div>
+    </div>
+    <div id="choices" class="hidden"></div>
+  </div>
+
+  <div id="touch" class="gone">
+    <div id="pad">
+      <span class="arr l">◀</span><span class="arr r">▶</span>
+      <span class="run-tip">推到底奔跑</span>
+      <div id="pad-knob"></div>
+    </div>
+    <div class="t-btns">
+      <button id="btn-book" data-k="book">笔记</button>
+      <button id="btn-act" data-k="act"><b id="act-main">调查</b><small id="act-sub"></small></button>
+    </div>
+  </div>
+
+  <div id="notebook" class="hidden">
+    <div class="nb-inner">
+      <div class="nb-tabs">
+        <button data-tab="clues" class="on">线 索</button>
+        <button data-tab="people">人 物</button>
+        <button class="nb-close">关闭 ✕</button>
+      </div>
+      <div class="nb-body"></div>
+    </div>
+  </div>
+
+  <div id="notice" class="hidden">
+    <div class="paper">
+      <div class="p-title">关于第二教学楼火灾事故的通报</div>
+      <div class="p-body" id="notice-body"></div>
+      <div class="p-sign">学校保卫处<br>二〇二六年十二月三十日</div>
+      <div class="stamp">保卫处</div>
+    </div>
+  </div>
+
+  <div id="ending" class="hidden">
+    <div class="end-title">推 理 晚 会</div>
+    <div class="end-sub">— 完 —</div>
+    <div class="end-report" id="end-report"></div>
+    <button id="btn-restart">重新开始</button>
+  </div>
+
+  <div id="title">
+    <div class="t-main">推理晚会</div>
+    <div class="t-sub">第二教学楼的最后一夜</div>
+    <div class="t-menu">
+      <button id="btn-start">开始游戏</button>
+      <button id="btn-fs">全屏游玩</button>
+      <button id="btn-help">操作说明</button>
+    </div>
+    <div class="t-help hidden" id="help-box">
+      左下滑杆：左右移动，推到底奔跑<br>
+      右下【调查】：调查 · 对话 · 确认<br>
+      【笔记】：线索与人物档案<br>
+      对话时点击屏幕任意处继续<br>
+      竖屏、横屏均可，横屏画面更大<br>
+      建议戴耳机，并关闭手机静音键
+    </div>
+    <div class="t-foot">像素恐怖解谜 · 约 20 分钟</div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/story.js"></script>
+<script src="js/story2.js"></script>
+<script src="js/story3.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

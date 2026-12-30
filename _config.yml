@@ -1,0 +1,11 @@
+# GitHub Pages（Jekyll）配置
+# 游戏页面是独立的 HTML/CSS/JS，不使用 Jekyll 主题，原样发布即可。
+title: 推理晚会 · 第二教学楼的最后一夜
+description: 像素恐怖解谜 RPG。手机打开自动进入手机版；手机上想用电脑版，在网址后加 ?pc。
+lang: zh-CN
+
+# 不发布到网站上的文件（剧本原文含完整剧透）
+exclude:
+  - 剧本.txt
+  - README.md
+  - .codebuddy

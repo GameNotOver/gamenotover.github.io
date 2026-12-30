@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="description" content="像素恐怖解谜 RPG。晚上十一点，第二教学楼美术教室，一场推理晚会。">
+<title>推理晚会 · 第二教学楼的最后一夜</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  if (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820 && !/[?&]pc\b/.test(location.search)) location.replace('mobile.html');
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="screen" width="320" height="180"></canvas>
+  <div id="scanlines" class="hidden"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+
+  <div id="cctv-ui" class="hidden">
+    <div class="rec">● REC</div>
+    <div class="cam">CAM-07　2F 东走廊</div>
+    <div class="time" id="cctv-time">2026/12/29 22:31:07</div>
+  </div>
+
+  <div id="hud">
+    <div id="chapter-label"></div>
+    <div id="clock"></div>
+    <div id="hint"></div>
+    <div id="book-tip" class="hidden">[Tab] 笔记本</div>
+  </div>
+
+  <div id="dialog" class="hidden">
+    <div id="dlg-name"></div>
+    <div id="dlg-body"><span id="dlg-dir"></span><span id="dlg-text"></span></div>
+    <div id="dlg-next">▼</div>
+  </div>
+
+  <div id="choices" class="hidden"></div>
+  <div id="caption" class="hidden"></div>
+  <div id="toast"></div>
+
+  <div id="notebook" class="hidden">
+    <div class="nb-inner">
+      <div class="nb-tabs">
+        <button data-tab="clues" class="on">线 索</button>
+        <button data-tab="people">人 物</button>
+        <button class="nb-close">关闭 [Tab]</button>
+      </div>
+      <div class="nb-body"></div>
+    </div>
+  </div>
+
+  <div id="notice" class="hidden">
+    <div class="paper">
+      <div class="p-title">关于第二教学楼火灾事故的通报</div>
+      <div class="p-body" id="notice-body"></div>
+      <div class="p-sign">学校保卫处<br>二〇二六年十二月三十日</div>
+      <div class="stamp">保卫处</div>
+    </div>
+  </div>
+
+  <div id="ending" class="hidden">
+    <div class="end-title">推 理 晚 会</div>
+    <div class="end-sub">— 完 —</div>
+    <div class="end-report" id="end-report"></div>
+    <button id="btn-restart">重新开始</button>
+  </div>
+
+  <div id="title">
+    <div class="t-main">推理晚会</div>
+    <div class="t-sub">第二教学楼的最后一夜</div>
+    <div class="t-menu">
+      <button id="btn-start">开始游戏</button>
+      <button id="btn-help">操作说明</button>
+    </div>
+    <div class="t-help hidden" id="help-box">
+      【A / D】或【← / →】移动　【Shift】奔跑<br>
+      【E / 空格 / 回车】调查 · 对话 · 确认　【↑ / ↓】选择<br>
+      【Tab / Q】打开笔记本（线索与人物档案）<br>
+      建议佩戴耳机，在安静的环境下游玩。
+    </div>
+    <div class="t-foot">根据原创剧本改编 · 像素恐怖解谜 · 约 20 分钟</div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div class="t-left"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+    <div class="t-right"><button data-k="book">笔记</button><button data-k="act">调查</button></div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/story.js"></script>
+<script src="js/story2.js"></script>
+<script src="js/story3.js"></script>
+</body>
+</html>

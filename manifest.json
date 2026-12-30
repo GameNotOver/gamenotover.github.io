@@ -1,0 +1,17 @@
+{
+  "name": "推理晚会 · 第二教学楼的最后一夜",
+  "short_name": "推理晚会",
+  "description": "像素恐怖解谜 RPG",
+  "lang": "zh-CN",
+  "start_url": "./mobile.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

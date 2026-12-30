@@ -1,0 +1,167 @@
+/* ============ 手机版布局 ============ */
+body.mobile {
+  position: fixed; inset: 0;
+  touch-action: none; overscroll-behavior: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body.mobile #game {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  --t: clamp(14px, 4.1vw, 19px);
+}
+body.mobile #stage { position: relative; overflow: hidden; background: #000; }
+body.mobile #book-tip { display: none; }
+
+/* ---------- 触控 ---------- */
+body.mobile #touch {
+  display: flex; align-items: center; justify-content: space-between;
+  pointer-events: auto; transition: opacity .25s; z-index: 4;
+}
+body.mobile #touch.gone { visibility: hidden; }
+#pad {
+  position: relative; flex: none; pointer-events: auto; touch-action: none;
+  width: clamp(120px, 40vw, 230px); height: clamp(54px, 17vw, 84px);
+  border-radius: 999px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.16); transition: opacity .25s;
+}
+#pad .arr { position: absolute; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,.35); font-size: 14px; }
+#pad .arr.l { left: 14px; } #pad .arr.r { right: 14px; }
+#pad .run-tip {
+  position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 5px;
+  font-size: 10px; letter-spacing: .2em; color: rgba(255,255,255,.28); white-space: nowrap;
+}
+#pad-knob {
+  position: absolute; top: 50%; left: 50%; height: 80%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 40% 35%, #6a2222, #2a0c0c 70%);
+  border: 1px solid #8a2a2a; box-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+#pad.active #pad-knob { border-color: #d44; }
+#pad.run #pad-knob { box-shadow: 0 0 14px rgba(230,50,50,.8); }
+#pad.run .run-tip { color: #e66; }
+
+body.mobile .t-btns { display: flex; align-items: center; gap: clamp(8px, 3.5vw, 16px); pointer-events: auto; flex: none; }
+body.mobile #touch button {
+  margin: 0; border-radius: 50%; touch-action: none; color: #ddd;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.22);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity .2s, box-shadow .2s, border-color .2s;
+}
+body.mobile #touch button:active { background: rgba(160,30,30,.45); }
+body.mobile #btn-book { width: clamp(46px, 14vw, 56px); height: clamp(46px, 14vw, 56px); font-size: 13px; letter-spacing: .1em; }
+body.mobile #btn-act { width: clamp(72px, 23vw, 90px); height: clamp(72px, 23vw, 90px); padding: 0 6px; }
+#btn-act b { font-weight: normal; font-size: 16px; letter-spacing: .15em; }
+#btn-act small {
+  max-width: 74px; font-size: 10px; color: #f0c8b8; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#btn-act small:empty { display: none; }
+body.mobile #btn-act.ready { border-color: #e44; background: rgba(110,15,15,.55); animation: actPulse 1.2s infinite; }
+@keyframes actPulse { 50% { box-shadow: 0 0 18px rgba(230,50,50,.7); } }
+body.mobile #touch.dim #pad, body.mobile #touch #btn-book.off { opacity: .22; }
+body.mobile #touch #btn-act.off { opacity: .15; }
+
+/* ---------- 全屏覆盖层 ---------- */
+body.mobile #notebook, body.mobile #notice, body.mobile #ending, body.mobile #title { z-index: 20; }
+body.mobile .nb-inner { width: 94%; height: 88%; max-width: 760px; }
+body.mobile .nb-tabs button { font-size: calc(var(--t) * .95); padding: .7em 1.1em; }
+body.mobile .nb-tabs .nb-close { font-size: calc(var(--t) * .85); }
+body.mobile .nb-body { padding: 1em 1.1em; touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+body.mobile .nb-item { margin-bottom: 1.1em; }
+body.mobile .nb-item h4 { font-size: var(--t); }
+body.mobile .nb-item p, body.mobile .nb-empty { font-size: calc(var(--t) * .86); }
+body.mobile .nb-count { font-size: calc(var(--t) * .8); }
+
+body.mobile .paper { width: 90%; max-width: 560px; padding: 1.6em 1.5em; font-size: calc(var(--t) * .95); }
+body.mobile .p-title { font-size: calc(var(--t) * 1.1); }
+body.mobile .p-sign { font-size: calc(var(--t) * .8); }
+body.mobile .stamp { width: calc(var(--t) * 4.6); height: calc(var(--t) * 4.6); font-size: calc(var(--t) * .85); }
+
+body.mobile .end-title { font-size: calc(var(--t) * 2.3); letter-spacing: .4em; text-indent: .4em; }
+body.mobile .end-sub { font-size: calc(var(--t) * .85); }
+body.mobile .end-report { width: 88%; max-width: 640px; font-size: calc(var(--t) * .84); }
+
+body.mobile .t-main { font-size: calc(var(--t) * 3.1); letter-spacing: .25em; text-indent: .25em; }
+body.mobile .t-sub { font-size: calc(var(--t) * .9); letter-spacing: .4em; }
+body.mobile .t-menu { margin-top: 2.2em; gap: 12px; }
+body.mobile .t-menu button, body.mobile #btn-restart { font-size: var(--t); padding: .7em 2.6em; }
+body.mobile .t-help { font-size: calc(var(--t) * .8); line-height: 1.9; margin-top: 1.4em; padding: 0 1em; }
+body.mobile .t-foot { font-size: calc(var(--t) * .68); bottom: calc(env(safe-area-inset-bottom) + 3%); }
+
+/* ============ 竖屏：画面在上，对话在中，操作在下 ============ */
+@media (orientation: portrait) {
+  body.mobile #game { display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+  body.mobile #stage { flex: none; width: 100vw; height: 56.25vw; --u: min(1.5vw, 7px); }
+  body.mobile #hint { display: none; }
+  body.mobile #toast { font-size: calc(var(--u) * 2.1); white-space: nowrap; }
+  body.mobile #grain { opacity: .05; }
+
+  body.mobile #panel-idle {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .9em; text-align: center; pointer-events: none; padding-bottom: 8%;
+  }
+  body.mobile #panel-idle.hidden { display: none; }
+  .pi-place { font-size: calc(var(--t) * .78); letter-spacing: .35em; color: #5e5862; }
+  .pi-near { font-size: calc(var(--t) * 1.25); letter-spacing: .2em; color: #f0dccb; min-height: 1.4em; }
+  .pi-near:not(:empty)::before { content: "✦ "; color: #d44; }
+  .pi-tip { font-size: calc(var(--t) * .78); letter-spacing: .15em; color: #6e6670; }
+
+  body.mobile #panel {
+    position: relative; flex: 1; min-height: 0;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: calc(var(--t) * 1.6) 12px 8px;
+    background: linear-gradient(to bottom, #050507, #0c0a0e);
+    border-top: 1px solid #1d1a20;
+  }
+  body.mobile #dialog {
+    position: relative; left: auto; right: auto; bottom: auto; flex: none;
+    min-height: calc(var(--t) * 6.4); font-size: var(--t); line-height: 1.75;
+    padding: .85em 1em 1.1em;
+  }
+  body.mobile #dlg-name { top: calc(var(--t) * -1.3); left: 10px; font-size: calc(var(--t) * .85); }
+  body.mobile #dlg-next { font-size: calc(var(--t) * .65); right: 10px; bottom: 6px; }
+
+  body.mobile #choices {
+    position: relative; left: auto; top: auto; transform: none;
+    flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain;
+    justify-content: flex-start; align-items: stretch; gap: 8px; padding: 2px 4px 6px;
+  }
+  body.mobile .choice-title { font-size: calc(var(--t) * .9); text-align: center; margin-bottom: .2em; }
+  body.mobile .choice { min-width: 0; width: 100%; font-size: var(--t); padding: .75em 1em; letter-spacing: .1em; }
+
+  body.mobile #touch {
+    position: relative; flex: none; left: auto; right: auto; bottom: auto;
+    height: clamp(128px, 36vw, 190px);
+    padding: 0 max(4vw, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(4vw, env(safe-area-inset-left));
+    background: #060608; border-top: 1px solid #141217;
+  }
+}
+
+/* ============ 横屏：画面铺满，按键悬浮两侧 ============ */
+@media (orientation: landscape) {
+  body.mobile #game { --u: min(1vw, 1.7778dvh); --t: clamp(13px, 3.9dvh, 18px); }
+  body.mobile #stage, body.mobile #panel {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(100vw, 177.78vh); height: min(56.25vw, 100vh);
+    width: min(100vw, 177.78dvh); height: min(56.25vw, 100dvh);
+  }
+  body.mobile #panel { z-index: 5; pointer-events: none; }
+  body.mobile #panel-idle { display: none; }
+  body.mobile #panel > * { pointer-events: auto; }
+  body.mobile #dialog { left: 7%; right: 7%; bottom: 3%; min-height: 0; font-size: var(--t); padding: .7em 1.1em 1em; }
+  body.mobile #dlg-name { top: calc(var(--t) * -1.3); font-size: calc(var(--t) * .85); }
+  body.mobile #dlg-next { font-size: calc(var(--t) * .65); }
+  body.mobile #choices { gap: 6px; max-height: 92%; overflow-y: auto; touch-action: pan-y; }
+  body.mobile .choice-title { font-size: calc(var(--t) * .9); }
+  body.mobile .choice { min-width: min(60vw, 420px); font-size: var(--t); padding: .45em 1.2em; }
+
+  body.mobile #touch { position: absolute; inset: auto 0 0 0; height: 0; padding: 0; pointer-events: none; display: block; }
+  body.mobile #pad {
+    position: absolute; left: calc(env(safe-area-inset-left) + 16px); bottom: 26px;
+    width: clamp(140px, 40vh, 210px); height: clamp(56px, 16vh, 76px);
+  }
+  body.mobile .t-btns { position: absolute; right: calc(env(safe-area-inset-right) + 16px); bottom: 14px; flex-direction: column-reverse; align-items: flex-end; gap: 10px; }
+  body.mobile #btn-act { width: 78px; height: 78px; }
+  body.mobile #btn-book { width: 48px; height: 48px; font-size: 12px; }
+  body.mobile #touch.dim #pad { opacity: .12; }
+}
